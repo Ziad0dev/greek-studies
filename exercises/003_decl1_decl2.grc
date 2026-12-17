@@ -1,0 +1,11 @@
+# unit: 1
+# phase: I
+# title: 1st & 2nd Declension + Article
+# hint: All 1st-declension gen. pl. take -ῶν. Oxytones take a circumflex in gen./dat.
+
+# Supply article + noun with exact accents (§13–16).
+
+q1: ???   # gen. pl. of ἡ τέχνη
+q2: ???   # dat. pl. of ἡ ψυχή
+q3: ???   # dat. pl. of ἡ ὁδός (fem. 2nd decl.!)
+q4: ???   # nom. pl. of τὸ δῶρον

@@ -1,0 +1,11 @@
+# unit: 0
+# phase: I
+# title: Accent Window & Sotera Rule
+# hint: Check ultima quantity first. Long accented penult + short ultima forces a circumflex.
+
+# Add breathings and accents (§1–12).
+
+q1: ???   # ανθρωπος (persistent 1st syll., -ος short)
+q2: ???   # ανθρωπων (persistent 1st syll., -ων long)
+q3: ???   # δωρον (persistent 1st syll., ω long, -ον short)
+q4: ???   # ημερα (rough breathing, persistent penult, final -ᾱ long)

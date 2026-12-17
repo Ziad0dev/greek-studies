@@ -1,0 +1,11 @@
+# unit: 1
+# phase: I
+# title: Case Endings & Word Order
+# hint: Ignore English SVO order. Check nominative vs. accusative and attributive sandwich position.
+
+# Produce the exact Attic Greek phrase (§13–17).
+
+q1: ???   # out of the marketplace (ἡ ἀγορά)
+q2: ???   # into the island (ἡ νῆσος)
+q3: ???   # the words in the country (attributive: ὁ λόγος, ἡ χώρα)
+q4: ???   # Subject of: τὸν φίλον ὁ ἀδελφὸς βλέπει (Greek nom. with article)

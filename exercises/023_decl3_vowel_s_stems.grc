@@ -1,0 +1,11 @@
+# unit: 10
+# phase: III
+# title: More 3rd-Declension Nouns & Adjectives
+# hint: πόλεως preserves antepenult accent via quantitative metathesis. γένος / τεῖχος drop intervocalic σ and contract.
+
+# Produce article + inflected noun (§82–83).
+
+q1: ???   # gen. sg. of ἡ πόλις
+q2: ???   # gen. sg. of ὁ βασιλεύς
+q3: ???   # gen. sg. of τὸ γένος
+q4: ???   # nom. pl. of τὸ τεῖχος

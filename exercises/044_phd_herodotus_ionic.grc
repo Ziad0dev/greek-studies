@@ -1,0 +1,11 @@
+# unit: 24
+# phase: VI
+# title: PhD 04: Herodotus & Ionic-to-Attic Conversion
+# hint: Ionic keeps η everywhere, leaves vowels uncontracted, uses -οισι/-ῃσι, and κ- for π- in interrogatives.
+
+# Convert each Herodotean Ionic form into standard Attic (advanced/canon/tier-3).
+
+q1: ???   # Attic equivalent of Ionic ἱστορίης
+q2: ???   # Attic equivalent of Ionic πόλιος (gen. sg.)
+q3: ???   # Attic equivalent of Ionic γένεος (gen. sg.)
+q4: ???   # Attic equivalent of Ionic κοῦ / κῶς / κότε (slash-separated)

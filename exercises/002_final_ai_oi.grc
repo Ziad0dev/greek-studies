@@ -1,0 +1,11 @@
+# unit: 0
+# phase: I
+# title: Final -αι / -οι & Breathings
+# hint: Final -αι/-οι count as short in noun/verb indicative endings. Breathings go on the second vowel of a diphthong.
+
+# Fix the broken accents/breathings (§3–12).
+
+q1: ἀνθρώποι   # nom. pl. of ἄνθρωπος (fix accent)
+q2: οἶκον   # replace with nom. pl. of οἶκος
+q3: ???   # ρητωρ (initial rho, persistent 1st syll., -ωρ long)
+q4: ???   # αυτος (smooth breathing, oxytone)

@@ -1,0 +1,11 @@
+# unit: 20
+# phase: V
+# title: Verbal Adjectives (-τέος) & Impersonal Verbs
+# hint: Personal -τέος agrees with nom. subject; Impersonal -τέον keeps verb's object case. δεῖ/χρή + acc.; δοκεῖ + dat.
+
+# Produce the exact construction (§147–149).
+
+q1: ???   # Personal: 'The city must be saved by us' (ἡ πόλις, ἡμῖν, σωστέος, ἐστίν)
+q2: ???   # Impersonal: 'We must save the city' (σωστέον ἐστὶν ἡμῖν + acc.)
+q3: ???   # Impersonal intransitive: 'One must obey the laws' (πειστέον + dat. of οἱ νόμοι)
+q4: ???   # 'It seemed best to the assembly / The assembly resolved' (3sg aor. of δοκέω + ὁ δῆμος)

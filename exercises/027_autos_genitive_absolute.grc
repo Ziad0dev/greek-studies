@@ -1,0 +1,11 @@
+# unit: 11
+# phase: IV
+# title: Three Uses of αὐτός & Genitive Absolute
+# hint: Attributive = 'same'; Predicate = 'self'; Oblique alone = 3rd-person pron. Gen. Abs. = independent noun + ptcp. in gen.
+
+# Produce the exact Attic Greek phrase (§96–98).
+
+q1: ???   # 'the same man' (αὐτός + ὁ ἀνήρ)
+q2: ???   # 'the man himself' (αὐτός first + ὁ ἀνήρ)
+q3: ???   # 'I saw him' (εἶδον + oblique αὐτός)
+q4: ???   # 'when the king came' (Gen. Abs.: ὁ βασιλεύς + 2nd aor. ptcp. of ἔρχομαι)

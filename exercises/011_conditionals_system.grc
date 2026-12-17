@@ -1,0 +1,11 @@
+# unit: 4
+# phase: II
+# title: The Attic Conditional Matrix
+# hint: Protasis negative = μή. ἐάν + subj. -> FMV / Pres. Gen. Past ind. + ἄν -> Contrary-to-Fact.
+
+# Supply the missing conjunction/verb (§41).
+
+q1: ???   # Future More Vivid protasis: ___ τοῦτο ποιήσῃ, σώσει τὴν χώραν
+q2: ???   # Present Contrary-to-Fact apodosis: εἰ τοῦτο ἐποίει, ___ τὴν χώραν (impf. + ἄν)
+q3: ???   # Past Contrary-to-Fact apodosis: εἰ τοῦτο ἐποίησεν, ___ τὴν χώραν (aor. + ἄν)
+q4: ???   # Future Less Vivid apodosis: εἰ τοῦτο ποιοῖ, ___ τὴν χώραν (pres. opt. + ἄν)

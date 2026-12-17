@@ -1,0 +1,11 @@
+# unit: 19
+# phase: V
+# title: οἶδα, Adverb Comparison & πρίν
+# hint: οἶδα = perfect with present meaning (sg. οἶδ-, pl. ἴσ-). πρίν + Inf. after affirmative main clause; Finite mood after negative.
+
+# Produce the exact form or clause (§141–146).
+
+q1: ???   # 1pl Present (= Perfect) Indicative of οἶδα ('we know')
+q2: ???   # Infinitive and nom. sg. masc. Participle of οἶδα (INF / PTCP)
+q3: ???   # Positive, Comparative, Superlative adverbs of σοφός (POS / COMP / SUPERL)
+q4: ???   # Affirmative main clause: ἀπῆλθεν ___ ('before the king came': πρίν + acc. + aor. inf.)

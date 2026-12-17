@@ -1,0 +1,11 @@
+# unit: 4
+# phase: II
+# title: 1st-Decl. Masculines & Adjective Position
+# hint: 1st-decl. masculines take gen. sg. -ου and gen. pl. -ῶν. Attributive = article before adj.; Predicate = outside.
+
+# Produce the exact Attic phrase (§37–40).
+
+q1: ???   # gen. sg. of ὁ πολίτης (with article)
+q2: ???   # gen. pl. of ὁ πολίτης (with article)
+q3: ???   # 'the wise citizen' (attributive: σοφός, πολίτης)
+q4: ???   # 'the citizen [is] wise' (predicate, adj. first)

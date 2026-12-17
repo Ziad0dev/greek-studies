@@ -1,0 +1,11 @@
+# unit: 27
+# phase: VI
+# title: PhD 07: Quantitative Metrics & Bridges
+# hint: Check foot counts, caesurae, Attic correption (stop + liquid), Porson's Bridge (trimeter), and Hermann's Bridge (hexameter).
+
+# Answer with exact technical term or scansion symbol (— for heavy, ⏑ for light, × for anceps; advanced/core/04).
+
+q1: ???   # Pattern of one iambic metron (4 symbols, space-separated, using × — ⏑)
+q2: ???   # Pattern of a dactylic hexameter's 5th & 6th feet (typically: DACTYL | SPONDEE/ANCEPS)
+q3: ???   # Name of the tragic trimeter bridge forbidding word-break after a heavy 3rd-metron anceps
+q4: ???   # Name of the lyric meter signaling extreme panic/grief in Attic tragedy (⏑ — — ⏑ —)

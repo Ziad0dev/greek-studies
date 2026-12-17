@@ -1,0 +1,11 @@
+# unit: 25
+# phase: VI
+# title: PhD 05: Homeric Epic Morphology
+# hint: Homer uses -οιο (2nd gen. sg.), -εσσι(ν) (3rd dat. pl.), -μεναι (inf.), and κε(ν) for ἄν.
+
+# Convert each Homeric form into standard Attic (advanced/canon/tier-5).
+
+q1: ???   # Attic equivalent of Homeric ἔμμεναι
+q2: ???   # Attic equivalent of Homeric δόμεναι
+q3: ???   # Attic equivalent of Homeric κύνεσσιν (dat. pl. of κύων)
+q4: ???   # Attic equivalent of Homeric modal particle κε / κεν

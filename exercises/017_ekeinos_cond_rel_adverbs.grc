@@ -1,0 +1,10 @@
+# unit: 7
+# phase: II
+# title: ἐκεῖνος, Conditional Relatives & Adverbs
+# hint: ἐκεῖνος takes predicate position. Conditional relatives swap εἰ/ἐάν for ὅς/ὃς ἄν. Adverbs: gen. pl. -ων -> -ως.
+
+# Produce the exact phrase or form (§62–64).
+
+q1: ???   # 'that island' (ἐκεῖνος first + ἡ νῆσος)
+q2: ???   # FMV relative protasis: 'whoever does this' (ὃς ἄν + 3sg aor. subj. of ποιέω)
+q3: ???   # Adverbs from σοφός and δίκαιος (space-separated)

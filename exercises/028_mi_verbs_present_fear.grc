@@ -1,0 +1,11 @@
+# unit: 12
+# phase: IV
+# title: Athematic (-μι) Present & Fear Clauses
+# hint: -μι present has ι-reduplication & long sg. / short pl. ablaut. Fear: μή = 'that', μὴ οὐ = 'that ... not'.
+
+# Produce the exact form or clause (§99–101).
+
+q1: ???   # Present Active Infinitives of δίδωμι, τίθημι, ἵστημι (space-separated)
+q2: ???   # 1pl Present Active Indicative of δίδωμι
+q3: ???   # 'I fear that he may come': φοβοῦμαι ___ (3sg aor. subj. of ἔρχομαι)
+q4: ???   # 'I fear that he may NOT come': φοβοῦμαι ___

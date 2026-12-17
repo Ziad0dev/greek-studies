@@ -1,0 +1,11 @@
+# unit: 15
+# phase: V
+# title: τίς vs. τις, Enclitics & εἰμί
+# hint: Proparoxytone/properispomenon + enclitic -> second acute on host's ultima. Paroxytone + disyllabic enclitic -> enclitic keeps accent.
+
+# Accent the pairs and inflect εἰμί (§112–117).
+
+q1: ???   # ανθρωπος + τις (enclitic)
+q2: ???   # λογος + εστιν (disyllabic enclitic after paroxytone)
+q3: ???   # ουκ + εστιν (trigger word forces accented ἔστιν)
+q4: ???   # Present Active Participle of εἰμί (nom. sg. M F N space-separated)

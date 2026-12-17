@@ -1,0 +1,11 @@
+# unit: 3
+# phase: I
+# title: Subjunctive, Optative & Purpose Clauses
+# hint: Subjunctive lengthens thematic vowel (ω/η). Optative final -αι/-οι is LONG! Purpose: ἵνα + subj. (prim.) / opt. (sec.).
+
+# Produce the exact mood form (§31–36).
+
+q1: ???   # 1pl Aorist Active Subjunctive of πέμπω
+q2: ???   # 3sg Aorist Active Optative of λύω (-σαι; check accent!)
+q3: ???   # πέμπω τὸν ἄγγελον ἵνα τὴν πόλιν ___ (3sg aor. subj. of σῴζω)
+q4: ???   # ἔπεμψα τὸν ἄγγελον ἵνα τὴν πόλιν ___ (3sg aor. opt. of σῴζω)

@@ -1,0 +1,11 @@
+# unit: 7
+# phase: II
+# title: Middle Voice, 2nd Aorist & Independent Optative
+# hint: 2nd Aorist = Imperfect endings on PP3 stem (λιπ- vs. λειπ-). Potential optative takes ἄν + οὐ; wish takes μή.
+
+# Produce the exact form (§57–61).
+
+q1: ???   # 1sg Imperfect vs. 1sg 2nd Aorist Active of λείπω (IMPF / AOR2)
+q2: ???   # 2nd Aorist Active vs. Middle Infinitive of λείπω (ACT / MID)
+q3: ???   # 1sg Future Middle vs. Future Passive of λύω (MID / PASS)
+q4: ???   # Potential Optative: 'he would not flee' (οὐκ ἄν + 3sg 2nd aor. opt. of φεύγω)

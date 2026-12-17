@@ -1,0 +1,11 @@
+# unit: 6
+# phase: II
+# title: 3rd Declension Consonant Stems
+# hint: Drop -ος from gen. sg. for the true stem. Watch dat. pl. + σι(ν) and monosyllabic accent shifts (νύξ).
+
+# Produce article + inflected 3rd-declension noun (§48).
+
+q1: ???   # dat. pl. of ὁ φύλαξ, φύλακος
+q2: ???   # nom. pl. of τὸ σῶμα, σώματος
+q3: ???   # dat. pl. of ὁ γέρων, γέροντος (-ντ- + σι)
+q4: ???   # gen. sg. of ἡ νύξ, νυκτός
