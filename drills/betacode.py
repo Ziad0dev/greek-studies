@@ -31,7 +31,21 @@ DIACRITIC_MAP: dict[str, str] = {
     "|": "\u0345",  # combining Greek ypogegrammeni (iota subscript)
 }
 
+DIACRITIC_ORDER: dict[str, int] = {
+    "\u0313": 1,  # smooth breathing
+    "\u0314": 1,  # rough breathing
+    "\u0308": 1,  # diaeresis
+    "\u0301": 2,  # acute
+    "\u0300": 2,  # grave
+    "\u0342": 2,  # circumflex
+    "\u0345": 3,  # iota subscript
+}
+
 GREEK_RE = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]")
+
+
+def sort_diacritics(diac: list[str]) -> str:
+    return "".join(sorted(diac, key=lambda ch: DIACRITIC_ORDER.get(ch, 9)))
 
 
 def has_greek(text: str) -> bool:
@@ -59,7 +73,7 @@ def beta_to_unicode(text: str) -> str:
                 while i < n and text[i] in DIACRITIC_MAP:
                     post_diac.append(DIACRITIC_MAP[text[i]])
                     i += 1
-                out.append(base + "".join(pre_diac) + "".join(post_diac))
+                out.append(base + sort_diacritics(pre_diac + post_diac))
             else:
                 out.append("*")
             continue
@@ -77,7 +91,7 @@ def beta_to_unicode(text: str) -> str:
                 nxt = text[i] if i < n else ""
                 if not nxt or not (nxt.lower() in LOWER_MAP or nxt in DIACRITIC_MAP):
                     base = "ς"
-            out.append(base + "".join(diac))
+            out.append(base + sort_diacritics(diac))
             continue
 
         out.append(ch)

@@ -8,7 +8,7 @@ Usage:
   ./greek hint [num]       Show a Socratic question (never the answer)
   ./greek status           Show ASCII progress map across all phases
   ./greek list             List all exercises with completion status
-  ./greek verify-all       (Maintainer) Verify all exercises against internal answer keys
+  ./greek beta <text>      Convert TLG Beta Code to Unicode Polytonic Greek
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import json
 import os
 import pathlib
 import re
@@ -106,25 +107,16 @@ def parse_exercise(path: pathlib.Path) -> ExerciseMeta:
 
 
 def load_answers() -> dict[int, dict[str, list[str]]]:
-    """Load obfuscated answer keys so learners aren't spoiled by casual grepping."""
+    """Load compressed JSON answer keys so learners aren't spoiled by casual grepping."""
     if not ANSWERS_FILE.exists():
         raise FileNotFoundError(f"Missing answer key store: {ANSWERS_FILE}")
     raw = ANSWERS_FILE.read_bytes().strip()
     decoded = zlib.decompress(base64.b64decode(raw)).decode("utf-8")
-    answers: dict[int, dict[str, list[str]]] = {}
-    current_num: int | None = None
-    for line in decoded.splitlines():
-        if not line.strip():
-            continue
-        if line.startswith("@"):
-            current_num = int(line[1:].strip())
-            answers[current_num] = {}
-        elif current_num is not None and "=" in line:
-            slot, alts = line.split("=", 1)
-            answers[current_num][slot.strip()] = [
-                norm_greek(a) for a in alts.split("|") if a.strip()
-            ]
-    return answers
+    data = json.loads(decoded)
+    return {
+        int(num): {slot: [norm_greek(a) for a in alts] for slot, alts in slots.items()}
+        for num, slots in data.items()
+    }
 
 
 def all_exercises() -> list[ExerciseMeta]:
@@ -188,7 +180,7 @@ def diagnose_mismatch(user_val: str, valid_answers: list[str]) -> str:
 def maybe_beta(user_val: str, valid_answers: list[str]) -> str:
     """If the expected answer contains Greek and the learner typed ASCII Beta Code, convert it."""
     u_nfc = norm_greek(user_val)
-    if not u_nfc or "???" in u_nfc or betacode.has_greek(u_nfc):
+    if not u_nfc or "???" in u_nfc or u_nfc in valid_answers or betacode.has_greek(u_nfc):
         return u_nfc
     if any(betacode.has_greek(a) for a in valid_answers):
         return norm_greek(betacode.beta_to_unicode(u_nfc))
@@ -287,7 +279,8 @@ def run_from(exercises: list[ExerciseMeta], answers: dict[int, dict[str, list[st
         print(f"  Edit: {c('36', str(ex.path.relative_to(ROOT)))}\n")
         for err in errs:
             print(err)
-        print(f"\n  Socratic nudge: {c('36', f'./greek hint {ex.num}')}  |  Theory: {c('36', f'curriculum/unit-{ex.unit:02d}-*.md')}")
+        theory = f"curriculum/unit-{ex.unit:02d}-*.md" if ex.unit <= 20 else "advanced/README.md"
+        print(f"\n  Socratic nudge: {c('36', f'./greek hint {ex.num}')}  |  Theory: {c('36', theory)}")
         return 1
 
     print(c("32;1", f"★ ALL {len(exercises)} EXERCISES PASSED — εὖγε! Ready for unadapted Attic prose."))

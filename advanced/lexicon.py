@@ -35,7 +35,9 @@ TOTAL_CHUNKS = 27
 
 def strip_diacritics(text: str) -> str:
     nfd = unicodedata.normalize("NFD", text)
-    return "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn").lower()
+    return "".join(
+        ch for ch in nfd if unicodedata.category(ch) != "Mn" and ch not in ("-", "‐", "'", "ʼ", "’")
+    ).lower()
 
 
 def clean_ws(text: str) -> str:
@@ -93,9 +95,14 @@ def parse_lsj_chunk(xml_bytes: bytes) -> list[tuple[str, str, str]]:
 
 
 def setup_db(chunks: list[int]) -> int:
+    for num in chunks:
+        if not (1 <= num <= TOTAL_CHUNKS):
+            print(f"Invalid chunk number {num}: must be between 1 and {TOTAL_CHUNKS}.", file=sys.stderr)
+            return 1
     LEX_DIR.mkdir(parents=True, exist_ok=True)
     fd, tmp_db = tempfile.mkstemp(prefix=".lsj_", suffix=".sqlite3", dir=str(LEX_DIR))
     os.close(fd)
+    conn: sqlite3.Connection | None = None
     try:
         conn = sqlite3.connect(tmp_db)
         conn.execute("PRAGMA journal_mode=OFF;")
@@ -127,11 +134,14 @@ def setup_db(chunks: list[int]) -> int:
         conn.execute("INSERT INTO entries_fts(entries_fts) VALUES('rebuild');")
         conn.commit()
         conn.close()
+        conn = None
         os.replace(tmp_db, DB_PATH)
         mb = DB_PATH.stat().st_size / (1024 * 1024)
         print(f"\nIndexed {total_entries:,} LSJ entries -> {DB_PATH.relative_to(ROOT)} ({mb:.1f} MB)")
         return 0
     except Exception:
+        if conn is not None:
+            conn.close()
         if os.path.exists(tmp_db):
             os.unlink(tmp_db)
         raise
@@ -149,22 +159,25 @@ def require_db() -> sqlite3.Connection:
 
 def lookup_word(query: str, limit: int) -> int:
     conn = require_db()
-    q = clean_ws(query)
-    if not betacode.has_greek(q):
-        q = betacode.beta_to_unicode(q)
-    plain = strip_diacritics(q)
+    try:
+        q = clean_ws(query)
+        if not betacode.has_greek(q):
+            q = betacode.beta_to_unicode(q)
+        plain = strip_diacritics(q)
 
-    cur = conn.execute(
-        "SELECT head, body FROM entries WHERE plain = ? LIMIT ?",
-        (plain, limit),
-    )
-    rows = cur.fetchall()
-    if not rows:
         cur = conn.execute(
-            "SELECT head, body FROM entries WHERE plain LIKE ? ORDER BY length(plain) ASC LIMIT ?",
-            (f"{plain}%", limit),
+            "SELECT head, body FROM entries WHERE plain = ? LIMIT ?",
+            (plain, limit),
         )
         rows = cur.fetchall()
+        if not rows:
+            cur = conn.execute(
+                "SELECT head, body FROM entries WHERE plain LIKE ? ORDER BY length(plain) ASC LIMIT ?",
+                (f"{plain}%", limit),
+            )
+            rows = cur.fetchall()
+    finally:
+        conn.close()
 
     if not rows:
         print(f"No LSJ entry found for '{q}' (plain: {plain}).")
@@ -179,18 +192,21 @@ def lookup_word(query: str, limit: int) -> int:
 
 def search_english(term: str, limit: int) -> int:
     conn = require_db()
-    safe_term = '"' + term.replace('"', '""') + '"'
-    cur = conn.execute(
-        """
-        SELECT e.head, e.body
-        FROM entries_fts f
-        JOIN entries e ON e.id = f.rowid
-        WHERE entries_fts MATCH ?
-        LIMIT ?
-        """,
-        (safe_term, limit),
-    )
-    rows = cur.fetchall()
+    try:
+        safe_term = '"' + term.replace('"', '""') + '"'
+        cur = conn.execute(
+            """
+            SELECT e.head, e.body
+            FROM entries_fts f
+            JOIN entries e ON e.id = f.rowid
+            WHERE entries_fts MATCH ?
+            LIMIT ?
+            """,
+            (safe_term, limit),
+        )
+        rows = cur.fetchall()
+    finally:
+        conn.close()
     if not rows:
         print(f"No LSJ entries matching '{term}'.")
         return 1
