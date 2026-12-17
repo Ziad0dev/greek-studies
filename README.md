@@ -45,30 +45,6 @@ The runner gives surgical structural diagnostics without leaking answers (e.g., 
 
 ---
 
-## Repository Map
-
-| Path | Purpose |
-| :--- | :--- |
-| [greek](greek) / [greek.py](greek.py) | Ziglings-style interactive runner (`./greek`, `./greek watch`, `./greek status`, `./greek hint`, `./greek beta`) — accepts Unicode Polytonic Greek **or** TLG Beta Code |
-| `exercises/001_*.grc` .. `050_*.grc` | 50 concise, non-hand-holdy exercises: 40 for H&Q 2nd ed. (`§1–§153`) + 10 Phase VI PhD Philology drills |
-| [fetch-texts](fetch-texts) / [advanced/fetch_texts.py](advanced/fetch_texts.py) | Offline canon fetcher (`./fetch-texts --all`, `--tier N`, `--next`) pulling **58** open-license TEI XML Greek texts into gitignored `texts/` as clean Neovim Markdown |
-| [lexicon](lexicon) / [advanced/lexicon.py](advanced/lexicon.py) | **100% Offline LSJ Lexicon** (`./lexicon --setup`, `./lexicon ἄνθρωπος`, `./lexicon --search`) powered by SQLite FTS5 |
-| [advanced/](advanced/README.md) | **Graduate / PhD Expansion**: Particles, Prose Composition, Dialectology (Mycenaean → Koine), Quantitative Metrics, Textual Criticism, 6-Tier Original Texts Canon, [READING_LINKS.md](advanced/READING_LINKS.md) & Qualifying Exams |
-| [docs/POLYTONIC_TYPING.md](docs/POLYTONIC_TYPING.md) | Typing Polytonic Ancient Greek (Beta Code cheat sheet, Neovim keymap, Hyprland/Sway XKB `gr(polytonic)`) |
-| [AGENTS.md](AGENTS.md) | Automatic repo-level Socratic Tutor protocol for AI coding/study agents |
-| [.agents/skills/greek-socratic-tutor/SKILL.md](.agents/skills/greek-socratic-tutor/SKILL.md) | Domain-specialized Ancient Greek Socratic Tutor skill (0–5 skill map, strict mastery rules, PI traps) |
-| [docs/SCIENCE_OF_ACQUISITION.md](docs/SCIENCE_OF_ACQUISITION.md) | Research synthesis: FSRS, Skill Acquisition Theory, Input Processing, Phonological Loop, Interleaving, Lexical Coverage |
-| [docs/STUDY_PROTOCOL.md](docs/STUDY_PROTOCOL.md) | Daily/weekly routines (intensive, standard, maintenance) and the 4-phase unit study loop |
-| [docs/FSRS_CARD_TEMPLATES.md](docs/FSRS_CARD_TEMPLATES.md) | Evidence-based Anki/FSRS card designs (production, cloze-in-context, principal parts, syntax) |
-| [docs/DIAGNOSTIC_PLACEMENT.md](docs/DIAGNOSTIC_PLACEMENT.md) | Multi-track diagnostic assessment to place learners with prior Greek background |
-| [docs/PROGRESS_TEMPLATE.md](docs/PROGRESS_TEMPLATE.md) | Personal progress log and Socratic session state template |
-| [curriculum/SYLLABUS.md](curriculum/SYLLABUS.md) | Master 20-Unit + Intro map, prerequisite graph, interleaving schedule, and 5 checkpoints |
-| `curriculum/unit-00-*.md` .. `unit-20-*.md` | Comprehensive Socratic companion modules for every unit of Hansen & Quinn |
-| [drills/INTERLEAVING_MATRICES.md](drills/INTERLEAVING_MATRICES.md) | Cross-unit interleaved drill matrices and 5 cumulative checkpoint exams |
-| [drills/drills_cli.py](drills/drills_cli.py) | Zero-dependency Python CLI for interleaved quiz generation, polytonic accent checking, and Anki TSV export |
-
----
-
 ## Core Design Principles
 
 - **No passive recognition illusions**: Every unit targets *active production* (generating forms, accents, and clauses) alongside *morphological parsing*.
